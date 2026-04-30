@@ -89,6 +89,25 @@ color:#cbd5e1;
 font-size:13px;
 }
 </style>
+<script>
+function criarLinkWhatsApp(numero,nome,tipo){
+  let limpo = String(numero || '').replace(/\D/g,'');
+  if(!limpo){return '';}
+  let mensagem = nome ? 'Olá ' + nome + ', vim pelo seu link.' : 'Olá, vim pelo seu link.';
+  let text = encodeURIComponent(mensagem);
+  if(tipo === 'app') return 'whatsapp://send?phone=' + limpo + '&text=' + text;
+  if(tipo === 'web') return 'https://web.whatsapp.com/send?phone=' + limpo + '&text=' + text;
+  return 'https://wa.me/' + limpo + '?text=' + text;
+}
+function abrirWhatsApp(numero,nome){
+  let app = criarLinkWhatsApp(numero,nome,'app');
+  let web = criarLinkWhatsApp(numero,nome,'web');
+  if(!app || !web){return true;}
+  window.location.href = app;
+  setTimeout(function(){ window.location.href = web; }, 1300);
+  return false;
+}
+</script>
 </head>
 
 <body>
@@ -98,29 +117,29 @@ font-size:13px;
 <img src="https://i.ibb.co/gLBw1bq3/Whats-App-Image-2026-04-28-at-07-30-36.jpg" class="foto">
 
 <h1>Wellington Viana</h1>
-<p></p>
+<p>@wellingtonviana.pego</p>
 
 
-<a href="https://www.instagram.com/" target="_blank" class="btn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+<a href="https://www.instagram.com/wellingtonviana.pego/" target="_blank"  class="btn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
 <i class="fab fa-instagram"></i> Instagram
 </a>
-<a href="https://web.whatsapp.com/" target="_blank" class="btn" style="background:#25D366">
+<a href="https://web.whatsapp.com/" target="_blank" onclick="return abrirWhatsApp('5512992505092','Wellington Viana')" class="btn" style="background:#25D366">
 <i class="fab fa-whatsapp"></i> WhatsApp
 </a>
-<a href="https://www.youtube.com/" target="_blank" class="btn" style="background:#ff0000">
+<a href="https://www.youtube.com/" target="_blank"  class="btn" style="background:#ff0000">
 <i class="fab fa-youtube"></i> YouTube
 </a>
-<a href="https://www.tiktok.com/" target="_blank" class="btn" style="background:#000000">
+<a href="https://www.tiktok.com/@wv.curiosidades" target="_blank"  class="btn" style="background:#000000">
 <i class="fab fa-tiktok"></i> TikTok
 </a>
-<a href="https://www.kwai.com/" target="_blank" class="btn" style="background:#ff6a00">
+<a href="https://k.kwai.com/u/@wv.curiosidades/xcKpCTLA" target="_blank"  class="btn" style="background:#ff6a00">
 <i class="fas fa-video"></i> Kwai
 </a>
-<a href="https://www.facebook.com/" target="_blank" class="btn" style="background:#1877F2">
+<a href="https://www.facebook.com/wellingtonviana.pego/" target="_blank"  class="btn" style="background:#1877F2">
 <i class="fab fa-facebook-f"></i> Facebook
 </a>
 
-<div class="footer">@wellingtonviana.pego</div>
+<div class="footer"></div>
 
 </div>
 
