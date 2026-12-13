@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WV TV — Samsung e LG</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#video{position:fixed;inset:0;width:100%;height:100%;background:#000}
+#menu{position:fixed;inset:0;display:flex;background:rgba(3,18,43,.88);padding:2.2vh 2vw;gap:1vw}
+#menu.hidden{display:none}
+.col{display:flex;flex-direction:column;min-width:0}
+#colLists{width:24%}#colCats{width:26%}#colChans{flex:1}
+h1{font-size:4.2vh;margin:0;color:#fff}h1 span{color:#4da3ff}
+.sub{font-size:1.9vh;color:#bcd7ff;margin:.4vh 0 2vh}
+h2{font-size:2.4vh;margin:0 0 1.2vh;color:#8fc2ff;text-transform:uppercase;letter-spacing:.08em}
+.items{overflow:hidden;flex:1}
+.item{display:flex;align-items:center;gap:.7vw;padding:1.15vh .8vw;margin-bottom:.55vh;border-radius:1vh;background:rgba(255,255,255,.07);font-size:2.35vh;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:.35vh solid transparent;cursor:pointer}
+.item.focus{background:#1565d8;border-color:#fff}
+.item.playing{box-shadow:inset .6vw 0 0 #37d67a}
+.item img{width:4.6vh;height:4.6vh;object-fit:contain;background:#fff;border-radius:.6vh;flex:none}
+.num{color:#9fc8ff;font-size:2vh;min-width:3.2vw;text-align:right}
+.count{color:#9fc8ff;font-size:2vh;margin-left:auto}
+#status{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);background:rgba(0,0,0,.82);border:.25vh solid #1565d8;border-radius:1.4vh;padding:1.6vh 2vw;font-size:2.7vh;text-align:center;max-width:86vw;display:none;z-index:5}
+#hint{position:fixed;left:0;right:0;bottom:1.2vh;text-align:center;font-size:2vh;color:#d7e9ff;text-shadow:0 2px 6px #000;z-index:4}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9}
+#panel .box{background:#071f45;border:.35vh solid #2f83e6;border-radius:2vh;padding:3vh 3vw;width:min(76vw,1100px)}
+#panel h2{font-size:3.4vh;color:#fff;text-transform:none}
+#panel p{font-size:2.4vh;color:#cfe5ff;line-height:1.35}
+#panel input{width:100%;font-size:2.8vh;padding:1.6vh 1vw;border-radius:1vh;border:none;margin:1vh 0}
+.btnrow{display:flex;gap:1vw;margin-top:2vh}
+button{font-size:2.6vh;padding:1.5vh 2vw;border-radius:1vh;border:.3vh solid transparent;background:#173d73;color:#fff;cursor:pointer}
+button.focus,button:focus{background:#1565d8;border-color:#fff;outline:none}
+.primary{background:#1565d8}
+@media(max-width:900px){#colLists{width:28%}#colCats{width:28%}.item{font-size:3.4vw}h1{font-size:6vw}.sub{font-size:2.8vw}h2{font-size:3.4vw}}
+</style></head><body>
+<video id="video" autoplay playsinline></video>
+<div id="menu">
+ <section class="col" id="colLists"><h1>WV <span>TV</span></h1><div class="sub">@wv_wellingtonviana<br>Samsung • LG • Web</div><h2>Listas</h2><div class="items" id="lists"></div><div class="sub" style="margin-top:1vh">Pen-drive: se ele não aparecer no seletor, é limitação do navegador da TV — nesse caso use “Adicionar lista URL”. Para remover lista própria: foque nela e aperte a tecla vermelha.</div><input id="fileInput" type="file" accept=".m3u,.m3u8,text/plain" style="display:none"></section>
+ <section class="col" id="colCats"><h2 style="margin-top:11vh">Categorias</h2><div class="items" id="cats"></div></section>
+ <section class="col" id="colChans"><h2 style="margin-top:11vh">Canais</h2><div class="items" id="chans"></div></section>
+</div>
+<div id="status"></div>
+<div id="hint">▲▼ navegar &nbsp; ◀▶ trocar coluna &nbsp; OK assistir &nbsp; Voltar menu/tela cheia &nbsp; CH+/CH− canal</div>
+<div id="panel"><div class="box"><h2>🔗 Carregar lista URL</h2>
+<p>Cole o endereço da sua lista M3U. Só o endereço fica salvo neste navegador da TV. Nada é enviado para outro lugar.</p>
+<input id="urlInput" type="text" placeholder="https://.../lista.m3u" autocomplete="off">
+<input id="nameInput" type="text" placeholder="Nome da lista (ex.: Minha lista)" autocomplete="off">
+<div class="btnrow"><button id="loadBtn" class="primary">Carregar e salvar</button><button id="cancelBtn">Cancelar</button></div>
+<p id="panelMsg"></p></div></div>
+<script>
+"use strict";
+var DEFAULT_LISTS=[{id:"br-publica",name:"Brasil — canais públicos",url:"https://iptv-org.github.io/iptv/countries/br.m3u",fixed:true}];
+var store={get:function(k,d){try{var v=localStorage.getItem("wvtvweb_"+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem("wvtvweb_"+k,JSON.stringify(v))}catch(e){}}};
+var lists=store.get("lists",null)||DEFAULT_LISTS.slice();
+var favorites=store.get("favorites",[]);
+var sessionFiles={};
+function idb(cb){try{var r=indexedDB.open("wvtvweb",1);r.onupgradeneeded=function(){r.result.createObjectStore("files")};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function idbPut(id,text,cb){idb(function(db){if(!db)return cb(false);try{var tx=db.transaction("files","readwrite");tx.objectStore("files").put(text,id);tx.oncomplete=function(){cb(true)};tx.onerror=function(){cb(false)}}catch(e){cb(false)}})}
+function idbGet(id,cb){idb(function(db){if(!db)return cb(null);try{var rq=db.transaction("files").objectStore("files").get(id);rq.onsuccess=function(){cb(rq.result||null)};rq.onerror=function(){cb(null)}}catch(e){cb(null)}})}
+function idbDel(id){idb(function(db){if(db)try{db.transaction("files","readwrite").objectStore("files").delete(id)}catch(e){}})}
+var channels=[],categories=[],currentList=null,currentCat="Todos",filtered=[];
+var col=2,idx=[0,0,0],playingKey=store.get("last",null),hls=null,menuOpen=true,statusTimer=null,digitBuf="",digitTimer=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function keyOf(c){return c.url+"|"+c.name}
+function status(msg,ms){var el=$("status");el.textContent=msg;el.style.display="block";clearTimeout(statusTimer);statusTimer=setTimeout(function(){el.style.display="none"},ms||4200)}
+function saveLists(){store.set("lists",lists)}
+function parseM3U(text,baseUrl){
+ var lines=text.replace(/^\uFEFF/,"").split(/\r?\n/),out=[],cur=null,group="";
+ for(var i=0;i<lines.length;i++){var line=lines[i].trim();if(!line)continue;
+  if(line.indexOf("#EXTGRP:")===0){group=line.slice(8).trim();continue}
+  if(line.indexOf("#EXTINF")===0){
+   var comma=line.indexOf('",');if(comma<0)comma=line.indexOf(",");else comma+=1;
+   var name=comma>=0?line.slice(comma+1).trim():"Canal";
+   var attrs={};var re=/([\w-]+)="([^"]*)"/g,m;while((m=re.exec(line))!==null)attrs[m[1].toLowerCase()]=m[2];
+   cur={name:attrs["tvg-name"]||name,logo:attrs["tvg-logo"]||"",group:attrs["group-title"]||group||"Sem categoria",id:attrs["tvg-id"]||""};continue}
+  if(line.charAt(0)==="#")continue;
+  var url=line.split("|")[0].trim();
+  try{url=new URL(url,baseUrl).href}catch(e){}
+  if(cur){cur.url=url;out.push(cur);cur=null}
+  else if(/^https?:\/\//i.test(url))out.push({name:"Canal "+(out.length+1),logo:"",group:group||"Sem categoria",url:url});
+ }
+ var seen={},ded=[];out.forEach(function(c){var k=keyOf(c);if(!seen[k]){seen[k]=1;ded.push(c)}});return ded;
+}
+function applyChannels(text,list,baseUrl,keepCat){
+  channels=parseM3U(text,baseUrl||"");
+  if(!channels.length)throw new Error("nenhum canal encontrado");
+  var map={};channels.forEach(function(c){map[c.group]=(map[c.group]||0)+1});
+  categories=["Todos","⭐ Favoritos"].concat(Object.keys(map).sort());
+  if(!keepCat||categories.indexOf(currentCat)<0)currentCat="Todos";
+  idx[1]=Math.max(0,categories.indexOf(currentCat));idx[2]=0;applyFilter();render();
+  status(list.name+": "+channels.length+" canais. Escolha com as setas e aperte OK.");
+}
+function loadList(list,keepCat){
+ currentList=list;status("Carregando "+list.name+"…",12000);
+ if(list.type==="file"){
+  var done=function(text){
+   if(!text){channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];render();
+    status("Esta lista do pen-drive não ficou salva nesta TV. Abra de novo em Listas → 📂 Abrir M3U do pen-drive.",9000);return}
+   try{applyChannels(text,list,"",keepCat)}catch(e){status("Não consegui ler este arquivo M3U ("+e.message+").",8000)}
+  };
+  if(sessionFiles[list.id])done(sessionFiles[list.id]);else idbGet(list.id,done);
+  return;
+ }
+ fetch(list.url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(text){
+  applyChannels(text,list,list.url,keepCat);
+ }).catch(function(e){
+  channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];render();
+  status("Não consegui carregar esta lista no navegador da TV ("+e.message+"). Pode ser bloqueio CORS do endereço. Tente outra URL, o pen-drive ou o app Android.",8000);
+ });
+}
+function openFilePicker(){
+ status("Escolha o arquivo .m3u no pen-drive. Se o pen-drive não aparecer, é limitação do navegador da TV — use Adicionar lista URL.",7000);
+ setTimeout(function(){$("fileInput").click()},350);
+}
+function applyFilter(){
+ if(currentCat==="Todos")filtered=channels.slice();
+ else if(currentCat==="⭐ Favoritos")filtered=channels.filter(function(c){return favorites.indexOf(keyOf(c))>=0});
+ else filtered=channels.filter(function(c){return c.group===currentCat});
+ if(idx[2]>=filtered.length)idx[2]=Math.max(0,filtered.length-1);
+}
+function windowItems(arr,sel,max){var start=Math.max(0,Math.min(sel-Math.floor(max/2),Math.max(0,arr.length-max)));return{start:start,items:arr.slice(start,start+max)}}
+function render(){
+ var lw=windowItems(lists.concat([{id:"__file",name:"📂 Abrir M3U do pen-drive"},{id:"__add",name:"➕ Adicionar lista URL"}]),idx[0],11);
+ $("lists").innerHTML=lw.items.map(function(l,i){var real=lw.start+i;var active=currentList&&l.id===currentList.id;
+  return '<div class="item'+(col===0&&real===idx[0]?" focus":"")+(active?" playing":"")+'" data-col="0" data-i="'+real+'">'+esc(l.name)+'</div>'}).join("");
+ var cw=windowItems(categories,idx[1],13);
+ $("cats").innerHTML=cw.items.map(function(c,i){var real=cw.start+i;var n=c==="Todos"?channels.length:(c==="⭐ Favoritos"?channels.filter(function(x){return favorites.indexOf(keyOf(x))>=0}).length:channels.filter(function(x){return x.group===c}).length);
+  return '<div class="item'+(col===1&&real===idx[1]?" focus":"")+(c===currentCat?" playing":"")+'" data-col="1" data-i="'+real+'">'+esc(c)+'<span class="count">'+n+'</span></div>'}).join("");
+ var hw=windowItems(filtered,idx[2],11);
+ $("chans").innerHTML=filtered.length?hw.items.map(function(c,i){var real=hw.start+i;var fav=favorites.indexOf(keyOf(c))>=0;
+  return '<div class="item'+(col===2&&real===idx[2]?" focus":"")+(keyOf(c)===playingKey?" playing":"")+'" data-col="2" data-i="'+real+'"><span class="num">'+(real+1)+'</span>'+(c.logo?'<img src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':"")+'<span>'+(fav?"⭐ ":"")+esc(c.name)+'</span></div>'}).join("")
+  :'<div class="item">Nenhum canal aqui</div>';
+ Array.prototype.forEach.call(document.querySelectorAll(".item[data-col]"),function(el){
+  el.onclick=function(){col=+el.getAttribute("data-col");idx[col]=+el.getAttribute("data-i");activate()};
+ });
+}
+function showMenu(v){menuOpen=v;$("menu").className=v?"":"hidden";$("hint").style.display=v?"block":"none";if(v)render()}
+function play(c){
+ if(!c)return;playingKey=keyOf(c);store.set("last",playingKey);
+ var v=$("video");status("▶ "+c.name,3500);
+ if(hls){try{hls.destroy()}catch(e){}hls=null}
+ v.onerror=function(){status("Este canal bloqueou no navegador da TV (formato/CORS). Tente outro canal ou o app Android/TV Box.",7000)};
+ if(/\.m3u8($|\?)/i.test(c.url)&&window.Hls&&Hls.isSupported()&&!v.canPlayType("application/vnd.apple.mpegurl")){
+  hls=new Hls({maxBufferLength:20});hls.loadSource(c.url);hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});
+  hls.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)status("Este canal bloqueou no navegador da TV (formato/CORS). Tente outro canal ou o app Android/TV Box.",7000)});
+ }else{v.src=c.url;v.play().catch(function(){status("Toque OK de novo para assistir.",4000)})}
+ showMenu(false);
+}
+function activate(){
+ if(col===0){
+  if(idx[0]===lists.length){openFilePicker();return}
+  if(idx[0]>lists.length){openPanel();return}
+  loadList(lists[idx[0]]);col=2;return;
+ }
+ if(col===1){currentCat=categories[idx[1]]||"Todos";idx[2]=0;applyFilter();col=2;render();return}
+ play(filtered[idx[2]]);
+}
+function move(d){
+ var lens=[lists.length+2,categories.length,filtered.length];
+ if(!lens[col])return;idx[col]=(idx[col]+d+lens[col])%lens[col];
+ if(col===1){currentCat=categories[idx[1]];idx[2]=0;applyFilter()}
+ render();
+}
+function channelStep(d){
+ if(!filtered.length)return;idx[2]=(idx[2]+d+filtered.length)%filtered.length;play(filtered[idx[2]]);
+}
+function openPanel(){$("panel").style.display="flex";$("panelMsg").textContent="";setTimeout(function(){$("urlInput").focus()},50)}
+function closePanel(){$("panel").style.display="none";showMenu(true)}
+$("cancelBtn").onclick=closePanel;
+$("loadBtn").onclick=function(){
+ var url=$("urlInput").value.trim(),name=$("nameInput").value.trim();
+ if(!/^https?:\/\//i.test(url)){$("panelMsg").textContent="Cole um endereço começando com http:// ou https://";return}
+ var existing=null;lists.forEach(function(l){if(l.url===url)existing=l});
+ if(!existing){existing={id:"u"+Date.now(),name:name||"⭐ Minha lista",url:url};lists.push(existing);saveLists()}
+ idx[0]=lists.indexOf(existing);closePanel();loadList(existing);col=2;
+};
+$("fileInput").addEventListener("change",function(){
+ var f=this.files&&this.files[0];this.value="";if(!f)return;
+ status("Lendo "+f.name+" do pen-drive…",12000);
+ var reader=new FileReader();
+ reader.onerror=function(){status("Não consegui ler o arquivo do pen-drive. Tente de novo ou use Adicionar lista URL.",8000)};
+ reader.onload=function(){
+  var text=String(reader.result||"");
+  var base=f.name.replace(/\.m3u8?$/i,"")||"Lista do pen-drive";
+  var name=base;
+  try{var typed=prompt("Nome da lista:",base);if(typed&&typed.trim())name=typed.trim()}catch(e){}
+  var list={id:"f"+Date.now(),name:"📂 "+name,type:"file",fileName:f.name,size:f.size};
+  sessionFiles[list.id]=text;
+  var finish=function(saved){
+   lists.push(list);saveLists();idx[0]=lists.length-1;col=2;loadList(list);
+   if(!saved)setTimeout(function(){status("Lista grande demais para salvar nesta TV: funciona agora, mas ao fechar reabra pelo pen-drive.",9000)},600);
+  };
+  if(text.length>12000000){finish(false);return}
+  idbPut(list.id,text,function(ok){finish(ok)});
+ };
+ reader.readAsText(f);
+});
+function removeFocusedList(){
+ if(col!==0||idx[0]>=lists.length)return false;
+ var l=lists[idx[0]];if(l.fixed){status("Esta é a lista pública padrão, não dá para remover.");return true}
+ if(!confirm("Remover a lista \""+l.name+"\" desta TV?"))return true;
+ lists.splice(idx[0],1);delete sessionFiles[l.id];if(l.type==="file")idbDel(l.id);
+ saveLists();idx[0]=Math.max(0,Math.min(idx[0],lists.length+1));render();
+ status("Lista removida desta TV.");return true;
+}
+document.addEventListener("keydown",function(e){
+ var k=e.key||"",code=e.keyCode||0;
+ if($("panel").style.display==="flex"){if(k==="Escape"||code===461||code===10009)closePanel();return}
+ var back=(k==="Escape"||k==="Backspace"||code===461||code===10009||code===8);
+ if(back){e.preventDefault();showMenu(!menuOpen);return}
+ if(k==="ArrowUp"||code===38){e.preventDefault();if(menuOpen)move(-1);else channelStep(1);return}
+ if(k==="ArrowDown"||code===40){e.preventDefault();if(menuOpen)move(1);else channelStep(-1);return}
+ if(k==="ArrowLeft"||code===37){e.preventDefault();if(menuOpen){col=Math.max(0,col-1);render()}return}
+ if(k==="ArrowRight"||code===39){e.preventDefault();if(menuOpen){col=Math.min(2,col+1);render()}return}
+ if(k==="Enter"||k===" "||code===13){e.preventDefault();if(menuOpen)activate();else showMenu(true);return}
+ if(code===33||k==="ChannelUp"){e.preventDefault();channelStep(1);return}
+ if(code===34||k==="ChannelDown"){e.preventDefault();channelStep(-1);return}
+ if(k==="Delete"&&removeFocusedList()){e.preventDefault();return}
+ if(/^[0-9]$/.test(k)){digitBuf+=k;status("Canal "+digitBuf,1600);clearTimeout(digitTimer);
+  digitTimer=setTimeout(function(){var n=parseInt(digitBuf,10)-1;digitBuf="";if(filtered[n]){idx[2]=n;play(filtered[n])}},1200);return}
+ if(k==="f"||k==="F"){var v=$("video");if(v.requestFullscreen)v.requestFullscreen();return}
+ if(k==="*"||k==="MediaPlayPause"){var vv=$("video");if(vv.paused)vv.play();else vv.pause();return}
+});
+document.addEventListener("dblclick",function(){showMenu(!menuOpen)});
+/* botões coloridos / tecla vermelha: favorito do canal focado */
+document.addEventListener("keydown",function(e){
+ if(e.keyCode===403||e.key==="ColorF0Red"){if(removeFocusedList())return;var c=filtered[idx[2]];if(!c)return;var k=keyOf(c),p=favorites.indexOf(k);
+  if(p>=0)favorites.splice(p,1);else favorites.push(k);store.set("favorites",favorites);applyFilter();render();
+  status(p>=0?"Removido dos favoritos":"⭐ Favoritado: "+c.name)}
+});
+var start=lists[0];loadList(start);render();
+</script></body></html>
