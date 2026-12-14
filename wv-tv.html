@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WV TV — Samsung e LG</title>
+<title>WV TV — Samsung e LG</title><!-- WV TV web v2: progresso, cache e fallback -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
@@ -20,7 +20,7 @@ h2{font-size:2.4vh;margin:0 0 1.2vh;color:#8fc2ff;text-transform:uppercase;lette
 .item img{width:4.6vh;height:4.6vh;object-fit:contain;background:#fff;border-radius:.6vh;flex:none}
 .num{color:#9fc8ff;font-size:2vh;min-width:3.2vw;text-align:right}
 .count{color:#9fc8ff;font-size:2vh;margin-left:auto}
-#status{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);background:rgba(0,0,0,.82);border:.25vh solid #1565d8;border-radius:1.4vh;padding:1.6vh 2vw;font-size:2.7vh;text-align:center;max-width:86vw;display:none;z-index:5}
+#status{position:fixed;left:50%;bottom:5vh;min-width:44vw;transform:translateX(-50%);background:rgba(0,0,0,.82);border:.25vh solid #1565d8;border-radius:1.4vh;padding:1.6vh 2vw;font-size:2.7vh;text-align:center;max-width:86vw;display:none;z-index:5}
 #hint{position:fixed;left:0;right:0;bottom:1.2vh;text-align:center;font-size:2vh;color:#d7e9ff;text-shadow:0 2px 6px #000;z-index:4}
 #panel{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9}
 #panel .box{background:#071f45;border:.35vh solid #2f83e6;border-radius:2vh;padding:3vh 3vw;width:min(76vw,1100px)}
@@ -35,11 +35,11 @@ button.focus,button:focus{background:#1565d8;border-color:#fff;outline:none}
 </style></head><body>
 <video id="video" autoplay playsinline></video>
 <div id="menu">
- <section class="col" id="colLists"><h1>WV <span>TV</span></h1><div class="sub">@wv_wellingtonviana<br>Samsung • LG • Web</div><h2>Listas</h2><div class="items" id="lists"></div><div class="sub" style="margin-top:1vh">Pen-drive: se ele não aparecer no seletor, é limitação do navegador da TV — nesse caso use “Adicionar lista URL”. Para remover lista própria: foque nela e aperte a tecla vermelha.</div><input id="fileInput" type="file" accept=".m3u,.m3u8,text/plain" style="display:none"></section>
+ <section class="col" id="colLists"><h1>WV <span>TV</span></h1><div class="sub">@wv_wellingtonviana<br>Samsung • LG • Web • v2</div><h2>Listas</h2><div class="items" id="lists"></div><div class="sub" style="margin-top:1vh">Pen-drive: se ele não aparecer no seletor, é limitação do navegador da TV — nesse caso use “Adicionar lista URL”. Para remover lista própria: foque nela e aperte a tecla vermelha.</div><input id="fileInput" type="file" accept=".m3u,.m3u8,text/plain" style="display:none"></section>
  <section class="col" id="colCats"><h2 style="margin-top:11vh">Categorias</h2><div class="items" id="cats"></div></section>
  <section class="col" id="colChans"><h2 style="margin-top:11vh">Canais</h2><div class="items" id="chans"></div></section>
 </div>
-<div id="status"></div>
+<div id="status"><div id="statusText"></div><div style="height:1vh;background:rgba(255,255,255,.18);border-radius:1vh;margin-top:1.2vh;overflow:hidden"><div id="statusBar" style="height:100%;width:8%;background:#37d67a;border-radius:1vh"></div></div></div>
 <div id="hint">▲▼ navegar &nbsp; ◀▶ trocar coluna &nbsp; OK assistir &nbsp; Voltar menu/tela cheia &nbsp; CH+/CH− canal</div>
 <div id="panel"><div class="box"><h2>🔗 Carregar lista URL</h2>
 <p>Cole o endereço da sua lista M3U. Só o endereço fica salvo neste navegador da TV. Se o endereço bloquear a leitura (CORS), o WV TV tenta automaticamente um leitor público alternativo só para baixar a lista.</p>
@@ -59,11 +59,14 @@ function idbPut(id,text,cb){idb(function(db){if(!db)return cb(false);try{var tx=
 function idbGet(id,cb){idb(function(db){if(!db)return cb(null);try{var rq=db.transaction("files").objectStore("files").get(id);rq.onsuccess=function(){cb(rq.result||null)};rq.onerror=function(){cb(null)}}catch(e){cb(null)}})}
 function idbDel(id){idb(function(db){if(db)try{db.transaction("files","readwrite").objectStore("files").delete(id)}catch(e){}})}
 var channels=[],categories=[],currentList=null,currentCat="Todos",filtered=[];
-var col=2,idx=[0,0,0],playingKey=store.get("last",null),hls=null,menuOpen=true,statusTimer=null,digitBuf="",digitTimer=null;
+var col=2,idx=[0,0,0],playingKey=store.get("last",null),hls=null,menuOpen=true,statusTimer=null,digitBuf="",digitTimer=null,loadingListId=null,loadSeq=0,playSeq=0,emptyText="Carregando canais…";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function keyOf(c){return c.url+"|"+c.name}
-function status(msg,ms){var el=$("status");el.textContent=msg;el.style.display="block";clearTimeout(statusTimer);statusTimer=setTimeout(function(){el.style.display="none"},ms||4200)}
+function status(msg,ms,pct){var el=$("status");$("statusText").textContent=msg;el.style.display="block";
+ $("statusBar").style.width=(pct==null?100:Math.max(4,Math.min(100,pct)))+"%";
+ clearTimeout(statusTimer);if(ms!==0)statusTimer=setTimeout(function(){el.style.display="none"},ms||4200)}
+function hideStatus(){$("status").style.display="none"}
 function saveLists(){store.set("lists",lists)}
 function parseM3U(text,baseUrl){
  var lines=text.replace(/^\uFEFF/,"").split(/\r?\n/),out=[],cur=null,group="";
@@ -82,59 +85,111 @@ function parseM3U(text,baseUrl){
  }
  var seen={},ded=[];out.forEach(function(c){var k=keyOf(c);if(!seen[k]){seen[k]=1;ded.push(c)}});return ded;
 }
-function applyChannels(text,list,baseUrl,keepCat){
-  channels=parseM3U(text,baseUrl||"");
-  if(!channels.length)throw new Error("nenhum canal encontrado");
+function applyChannels(text,list,baseUrl,keepCat,quiet){
+  var parsed=parseM3U(text,baseUrl||"");
+  if(!parsed.length)throw new Error("nenhum canal encontrado");
+  channels=parsed;
   var map={};channels.forEach(function(c){map[c.group]=(map[c.group]||0)+1});
   categories=["Todos","⭐ Favoritos"].concat(Object.keys(map).sort());
   if(!keepCat||categories.indexOf(currentCat)<0)currentCat="Todos";
   idx[1]=Math.max(0,categories.indexOf(currentCat));idx[2]=0;applyFilter();render();
-  status(list.name+": "+channels.length+" canais. Escolha com as setas e aperte OK.");
+  if(!quiet)status("✅ "+list.name+": "+channels.length+" canais carregados. Escolha com as setas e aperte OK.",6000,100);
+  return channels.length;
 }
 function looksM3U(t){return !!t&&(t.indexOf("#EXTM3U")>=0||t.indexOf("#EXTINF")>=0)}
-function fetchTextTimeout(url,ms){
+function fetchTextTimeout(url,ms,onProgress){
  return new Promise(function(resolve,reject){
-  var done=false,timer=setTimeout(function(){if(!done){done=true;reject(new Error("tempo esgotado"))}},ms||20000);
-  fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
-   if(done)return;done=true;clearTimeout(timer);
-   if(!looksM3U(t)){reject(new Error("resposta não é M3U"));return}
-   resolve(t);
-  }).catch(function(e){if(done)return;done=true;clearTimeout(timer);reject(e)});
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;try{if(xhr)xhr.abort()}catch(e){}reject(new Error("tempo esgotado"))}},ms||30000);
+  function ok(t){if(done)return;done=true;clearTimeout(timer);
+   if(!looksM3U(t)){reject(new Error("resposta não é M3U"));return}resolve(t)}
+  function bad(e){if(done)return;done=true;clearTimeout(timer);reject(e&&e.message?e:new Error("sem resposta"))}
+  var xhr=null;
+  if(window.XMLHttpRequest){
+   try{
+    xhr=new XMLHttpRequest();xhr.open("GET",url,true);
+    xhr.onprogress=function(ev){if(onProgress&&ev.loaded)onProgress(ev.loaded,ev.total||0)};
+    xhr.onreadystatechange=function(){
+     if(xhr.readyState!==4||done)return;
+     if(xhr.status>=200&&xhr.status<300)ok(xhr.responseText||"");
+     else bad(new Error(xhr.status?("HTTP "+xhr.status):"bloqueado/sem rede"));
+    };
+    xhr.onerror=function(){bad(new Error("bloqueado (CORS/rede)"))};
+    xhr.send();return;
+   }catch(e){xhr=null}
+  }
+  if(window.fetch){
+   fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(ok).catch(bad);
+  }else bad(new Error("navegador sem leitura de rede"));
  });
 }
-function fetchListText(url){
+function fetchListText(url,listName){
  var enc=encodeURIComponent(url);
  var tries=[
-  {name:"direto",url:url},
-  {name:"leitor alternativo 1",url:"https://api.allorigins.win/raw?url="+enc},
-  {name:"leitor alternativo 2",url:"https://api.codetabs.com/v1/proxy?quest="+enc},
-  {name:"leitor alternativo 3",url:"https://corsproxy.io/?url="+enc}
+  {name:"leitura direta",url:url,ms:18000},
+  {name:"leitor alternativo 1",url:"https://api.allorigins.win/raw?url="+enc,ms:50000},
+  {name:"leitor alternativo 2",url:"https://api.codetabs.com/v1/proxy?quest="+enc,ms:35000},
+  {name:"leitor alternativo 3",url:"https://corsproxy.io/?url="+enc,ms:35000},
+  {name:"leitor alternativo 1 (2ª vez)",url:"https://api.allorigins.win/raw?url="+enc,ms:50000}
  ];
- var i=0,lastErr=null;
+ var i=0,lastErr=null,started=Date.now();
  function next(){
   if(i>=tries.length)return Promise.reject(lastErr||new Error("sem resposta"));
-  var t=tries[i++];
-  if(i>1)status("O endereço bloqueou a leitura direta. Tentando "+t.name+"…",20000);
-  return fetchTextTimeout(t.url,22000).catch(function(e){lastErr=e;return next()});
+  var t=tries[i],step=i+1;i++;
+  var pct=Math.round((step-1)/tries.length*100);
+  status("⏳ Carregando "+listName+" — etapa "+step+" de "+tries.length+" ("+t.name+"). Na TV pode levar até 1 minuto, não feche…",0,pct+6);
+  var tick=setInterval(function(){
+   var sec=Math.round((Date.now()-started)/1000);
+   status("⏳ Carregando "+listName+" — etapa "+step+" de "+tries.length+" ("+t.name+") • "+sec+"s. Aguarde…",0,pct+Math.min(16,sec));
+  },1000);
+  return fetchTextTimeout(t.url,t.ms,function(loaded,total){
+    var kb=Math.round(loaded/1024);
+    status("⏳ Baixando "+listName+" ("+t.name+"): "+kb+" KB"+(total?(" de "+Math.round(total/1024)+" KB"):"")+"…",0,total?Math.round(loaded/total*100):pct+12);
+   }).then(function(text){clearInterval(tick);return text},
+           function(e){clearInterval(tick);lastErr=e;return next()});
  }
  return next();
 }
 function loadList(list,keepCat){
- currentList=list;status("Carregando "+list.name+"…",12000);
+ var seq=++loadSeq;
+ currentList=list;store.set("lastListId",list.id);
  if(list.type==="file"){
+  status("⏳ Abrindo "+list.name+"…",0,20);
   var done=function(text){
-   if(!text){channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];render();
-    status("Esta lista do pen-drive não ficou salva nesta TV. Abra de novo em Listas → 📂 Abrir M3U do pen-drive.",9000);return}
-   try{applyChannels(text,list,"",keepCat)}catch(e){status("Não consegui ler este arquivo M3U ("+e.message+").",8000)}
+   if(seq!==loadSeq)return;
+   if(!text){channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];emptyText="Nenhum canal aqui";render();
+    status("Esta lista do pen-drive não ficou salva nesta TV. Abra de novo em Listas → 📂 Abrir M3U do pen-drive.",9000,100);return}
+   try{applyChannels(text,list,"",keepCat)}catch(e){status("Não consegui ler este arquivo M3U ("+e.message+").",8000,100)}
   };
   if(sessionFiles[list.id])done(sessionFiles[list.id]);else idbGet(list.id,done);
   return;
  }
- fetchListText(list.url).then(function(text){
-  applyChannels(text,list,list.url,keepCat);
- }).catch(function(e){
-  channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];render();
-  status("Não consegui carregar esta lista por URL nesta TV ("+e.message+"), nem pelos leitores alternativos. O caminho garantido é o pen-drive: Listas → 📂 Abrir M3U do pen-drive. Ou use o app Android/TV Box.",10000);
+ emptyText="⏳ Carregando canais…";render();
+ idbGet("cache_"+list.id,function(cached){
+  if(seq!==loadSeq)return;
+  var shownFromCache=false;
+  if(cached){
+   try{applyChannels(cached,list,list.url,keepCat,true);shownFromCache=true;
+    status("✅ "+list.name+": "+channels.length+" canais (salvos nesta TV). Atualizando em segundo plano…",5000,100);
+   }catch(e){cached=null}
+  }
+  fetchListText(list.url,list.name).then(function(text){
+   if(seq!==loadSeq)return;
+   var n=0;
+   try{n=applyChannels(text,list,list.url,keepCat,shownFromCache)}catch(e){
+    if(!shownFromCache)throw e;
+    status("✅ "+list.name+": "+channels.length+" canais salvos nesta TV. A atualização veio vazia, mantive a salva.",7000,100);return;
+   }
+   if(text.length<=12000000)idbPut("cache_"+list.id,text,function(){});
+   status("✅ "+list.name+": "+n+" canais carregados e salvos nesta TV. Escolha com as setas e aperte OK.",6000,100);
+  }).catch(function(e){
+   if(seq!==loadSeq)return;
+   if(shownFromCache){
+    status("✅ Usando "+channels.length+" canais salvos nesta TV. Não consegui atualizar agora ("+e.message+").",8000,100);return;
+   }
+   channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];emptyText="Nenhum canal aqui";render();
+   status("Não consegui carregar esta lista nesta TV ("+e.message+"), nem pelos leitores alternativos. Confira o Wi-Fi da TV, tente de novo em Listas, ou use o pen-drive: Listas → 📂 Abrir M3U do pen-drive.",12000,100);
+  });
  });
 }
 function openFilePicker(){
@@ -158,23 +213,81 @@ function render(){
  var hw=windowItems(filtered,idx[2],11);
  $("chans").innerHTML=filtered.length?hw.items.map(function(c,i){var real=hw.start+i;var fav=favorites.indexOf(keyOf(c))>=0;
   return '<div class="item'+(col===2&&real===idx[2]?" focus":"")+(keyOf(c)===playingKey?" playing":"")+'" data-col="2" data-i="'+real+'"><span class="num">'+(real+1)+'</span>'+(c.logo?'<img src="'+esc(c.logo)+'" alt="" onerror="this.style.display=\'none\'">':"")+'<span>'+(fav?"⭐ ":"")+esc(c.name)+'</span></div>'}).join("")
-  :'<div class="item">Nenhum canal aqui</div>';
+  :'<div class="item">'+esc(emptyText)+'</div>';
  Array.prototype.forEach.call(document.querySelectorAll(".item[data-col]"),function(el){
   el.onclick=function(){col=+el.getAttribute("data-col");idx[col]=+el.getAttribute("data-i");activate()};
  });
 }
 function showMenu(v){menuOpen=v;$("menu").className=v?"":"hidden";$("hint").style.display=v?"block":"none";if(v)render()}
+function proxyUrl(u){return "https://api.allorigins.win/raw?url="+encodeURIComponent(u)}
 function play(c){
  if(!c)return;playingKey=keyOf(c);store.set("last",playingKey);
- var v=$("video");status("▶ "+c.name,3500);
- if(hls){try{hls.destroy()}catch(e){}hls=null}
- v.onerror=function(){status("Este canal bloqueou no navegador da TV (formato/CORS). Tente outro canal ou o app Android/TV Box.",7000)};
- if(/\.m3u8($|\?)/i.test(c.url)&&window.Hls&&Hls.isSupported()&&!v.canPlayType("application/vnd.apple.mpegurl")){
-  hls=new Hls({maxBufferLength:20});hls.loadSource(c.url);hls.attachMedia(v);
-  hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});
-  hls.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)status("Este canal bloqueou no navegador da TV (formato/CORS). Tente outro canal ou o app Android/TV Box.",7000)});
- }else{v.src=c.url;v.play().catch(function(){status("Toque OK de novo para assistir.",4000)})}
+ var seq=++playSeq,v=$("video"),isHls=/\.m3u8($|\?)/i.test(c.url);
  showMenu(false);
+ var attempts=[];
+ if(isHls){
+  if(v.canPlayType&&v.canPlayType("application/vnd.apple.mpegurl"))attempts.push({name:"player da TV",mode:"native",url:c.url});
+  if(window.Hls&&Hls.isSupported())attempts.push({name:"player alternativo",mode:"hls",url:c.url});
+  if(window.Hls&&Hls.isSupported())attempts.push({name:"player alternativo via leitor",mode:"hlsproxy",url:c.url});
+  attempts.push({name:"player da TV via leitor",mode:"native",url:proxyUrl(c.url)});
+  if(!attempts.length)attempts.push({name:"player da TV",mode:"native",url:c.url});
+ }else{
+  attempts.push({name:"player da TV",mode:"native",url:c.url});
+  attempts.push({name:"player da TV via leitor",mode:"native",url:proxyUrl(c.url)});
+ }
+ var ai=0,watch=null;
+ function cleanup(){if(watch){clearTimeout(watch);watch=null}
+  if(hls){try{hls.destroy()}catch(e){}hls=null}
+  v.onplaying=null;v.oncanplay=null;v.onerror=null;
+  try{v.pause()}catch(e){}try{v.removeAttribute("src");v.load()}catch(e){}}
+ function fail(){
+  if(seq!==playSeq)return;
+  ai++;
+  if(ai<attempts.length){status("⏳ "+c.name+": tentando outro caminho ("+attempts[ai].name+")…",0,40+ai*18);start()}
+  else{cleanup();showMenu(true);
+   status("Este canal não abriu no navegador da TV (formato/CORS). Aperte ▲▼ para trocar de canal ou tente outro. No app Android/TV Box ele costuma abrir.",9000,100)}
+ }
+ function start(){
+  if(seq!==playSeq)return;
+  var a=attempts[ai];
+  status("▶ "+c.name+" — abrindo ("+a.name+")…",0,25+ai*18);
+  cleanup();
+  var started=false;
+  function playing(){if(seq!==playSeq||started)return;started=true;if(watch)clearTimeout(watch);
+   status("▶ "+c.name,3000,100)}
+  v.onplaying=playing;v.oncanplay=function(){setTimeout(playing,400)};
+  v.onerror=function(){if(!started)fail()};
+  watch=setTimeout(function(){if(!started)fail()},14000);
+  function tryPlay(){
+   var pr=null;try{pr=v.play()}catch(e){}
+   if(pr&&pr.catch)pr.catch(function(){
+    if(seq!==playSeq||started)return;
+    v.muted=true;var p2=null;try{p2=v.play()}catch(e){}
+    if(p2&&p2.then)p2.then(function(){status("▶ "+c.name+" (sem som: aperte OK e OK de novo para liberar o som)",5000,100)}).catch(function(){});
+   });
+  }
+  if(a.mode==="hls"||a.mode==="hlsproxy"){
+   var cfg={maxBufferLength:20,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000};
+   if(a.mode==="hlsproxy"&&Hls.DefaultConfig&&Hls.DefaultConfig.loader){
+    var Base=Hls.DefaultConfig.loader;
+    cfg.loader=function(config){var self=new Base(config);var orig=self.load.bind(self);
+     self.load=function(context,config2,callbacks){
+      if(context&&context.url&&context.url.indexOf("api.allorigins.win")<0)context.url=proxyUrl(context.url);
+      return orig(context,config2,callbacks)};
+     self.abort=function(){if(self.abort)try{Base.prototype.abort&&Base.prototype.abort.call(self)}catch(e){}};
+     self.destroy=function(){try{Base.prototype.destroy&&Base.prototype.destroy.call(self)}catch(e){}};
+     return self};
+   }
+   hls=new Hls(cfg);
+   hls.on(Hls.Events.MANIFEST_PARSED,function(){tryPlay()});
+   hls.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal&&!started)fail()});
+   hls.loadSource(a.mode==="hlsproxy"?proxyUrl(a.url):a.url);
+   hls.attachMedia(v);
+  }else{
+   v.src=a.url;tryPlay();
+  }
+ }
+ start();
 }
 function activate(){
  if(col===0){
@@ -258,5 +371,7 @@ document.addEventListener("keydown",function(e){
   if(p>=0)favorites.splice(p,1);else favorites.push(k);store.set("favorites",favorites);applyFilter();render();
   status(p>=0?"Removido dos favoritos":"⭐ Favoritado: "+c.name)}
 });
-var start=lists[0];loadList(start);render();
+var start=lists[0],lastId=store.get("lastListId",null);
+lists.forEach(function(l,i){if(l.id===lastId){start=l;idx[0]=i}});
+loadList(start);render();
 </script></body></html>
