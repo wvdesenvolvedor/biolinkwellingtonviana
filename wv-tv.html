@@ -42,7 +42,7 @@ button.focus,button:focus{background:#1565d8;border-color:#fff;outline:none}
 <div id="status"></div>
 <div id="hint">▲▼ navegar &nbsp; ◀▶ trocar coluna &nbsp; OK assistir &nbsp; Voltar menu/tela cheia &nbsp; CH+/CH− canal</div>
 <div id="panel"><div class="box"><h2>🔗 Carregar lista URL</h2>
-<p>Cole o endereço da sua lista M3U. Só o endereço fica salvo neste navegador da TV. Nada é enviado para outro lugar.</p>
+<p>Cole o endereço da sua lista M3U. Só o endereço fica salvo neste navegador da TV. Se o endereço bloquear a leitura (CORS), o WV TV tenta automaticamente um leitor público alternativo só para baixar a lista.</p>
 <input id="urlInput" type="text" placeholder="https://.../lista.m3u" autocomplete="off">
 <input id="nameInput" type="text" placeholder="Nome da lista (ex.: Minha lista)" autocomplete="off">
 <div class="btnrow"><button id="loadBtn" class="primary">Carregar e salvar</button><button id="cancelBtn">Cancelar</button></div>
@@ -91,6 +91,34 @@ function applyChannels(text,list,baseUrl,keepCat){
   idx[1]=Math.max(0,categories.indexOf(currentCat));idx[2]=0;applyFilter();render();
   status(list.name+": "+channels.length+" canais. Escolha com as setas e aperte OK.");
 }
+function looksM3U(t){return !!t&&(t.indexOf("#EXTM3U")>=0||t.indexOf("#EXTINF")>=0)}
+function fetchTextTimeout(url,ms){
+ return new Promise(function(resolve,reject){
+  var done=false,timer=setTimeout(function(){if(!done){done=true;reject(new Error("tempo esgotado"))}},ms||20000);
+  fetch(url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
+   if(done)return;done=true;clearTimeout(timer);
+   if(!looksM3U(t)){reject(new Error("resposta não é M3U"));return}
+   resolve(t);
+  }).catch(function(e){if(done)return;done=true;clearTimeout(timer);reject(e)});
+ });
+}
+function fetchListText(url){
+ var enc=encodeURIComponent(url);
+ var tries=[
+  {name:"direto",url:url},
+  {name:"leitor alternativo 1",url:"https://api.allorigins.win/raw?url="+enc},
+  {name:"leitor alternativo 2",url:"https://api.codetabs.com/v1/proxy?quest="+enc},
+  {name:"leitor alternativo 3",url:"https://corsproxy.io/?url="+enc}
+ ];
+ var i=0,lastErr=null;
+ function next(){
+  if(i>=tries.length)return Promise.reject(lastErr||new Error("sem resposta"));
+  var t=tries[i++];
+  if(i>1)status("O endereço bloqueou a leitura direta. Tentando "+t.name+"…",20000);
+  return fetchTextTimeout(t.url,22000).catch(function(e){lastErr=e;return next()});
+ }
+ return next();
+}
 function loadList(list,keepCat){
  currentList=list;status("Carregando "+list.name+"…",12000);
  if(list.type==="file"){
@@ -102,11 +130,11 @@ function loadList(list,keepCat){
   if(sessionFiles[list.id])done(sessionFiles[list.id]);else idbGet(list.id,done);
   return;
  }
- fetch(list.url).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(text){
+ fetchListText(list.url).then(function(text){
   applyChannels(text,list,list.url,keepCat);
  }).catch(function(e){
   channels=[];categories=["Todos","⭐ Favoritos"];filtered=[];render();
-  status("Não consegui carregar esta lista no navegador da TV ("+e.message+"). Pode ser bloqueio CORS do endereço. Tente outra URL, o pen-drive ou o app Android.",8000);
+  status("Não consegui carregar esta lista por URL nesta TV ("+e.message+"), nem pelos leitores alternativos. O caminho garantido é o pen-drive: Listas → 📂 Abrir M3U do pen-drive. Ou use o app Android/TV Box.",10000);
  });
 }
 function openFilePicker(){
