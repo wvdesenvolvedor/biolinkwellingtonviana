@@ -1,0 +1,42 @@
+{
+ "versao": 1,
+ "geradoEm": "2026-12-21T17:31:39.681Z",
+ "listas": [
+  {
+   "id": "wv-tv",
+   "nome": "WV-TV",
+   "hash": "9b1f976d4711b7495dfad2035e8f2bb3f8e198d1677de4c6363cd53891a7e0ff",
+   "arquivo": "wv-tv.bin"
+  },
+  {
+   "id": "iptv-novas",
+   "nome": "IPTV Novas",
+   "hash": "11cb0f927b5f44db0273da822f45933cabc1ef72deac5665a6dcd501cc6dfc58",
+   "arquivo": "iptv-novas.bin"
+  },
+  {
+   "id": "pluto-tv-brasil",
+   "nome": "Pluto TV Brasil",
+   "hash": "ea534ba71658d65d9d6e2c0b6aa48cfbf937659b98e0f0feb4dbe16a644dccde",
+   "arquivo": "pluto-tv-brasil.bin"
+  },
+  {
+   "id": "filmes",
+   "nome": "FILMES",
+   "hash": "5b1055f733dcbf67583e2baa57399d58ce9d15503ff0d708dc99c62ce252fb36",
+   "arquivo": "filmes.bin"
+  },
+  {
+   "id": "br1",
+   "nome": "BR1",
+   "hash": "3480d3f72067db69c036b6c4df61e559eb6b790b74b2dcdd4b476076758d2b38",
+   "arquivo": "br1.bin"
+  },
+  {
+   "id": "tv-legal",
+   "nome": "TV Legal",
+   "url": "https://tv.meuted.io/iptvlegal.m3u",
+   "hash": "26843baeac5e4a8e8a9b2f849eb19963bf49610a2a385c8e2dfa75f7df96b2d0"
+  }
+ ]
+}
