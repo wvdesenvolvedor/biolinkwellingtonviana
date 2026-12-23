@@ -1,17 +1,17 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-21T17:51:00.067Z",
+ "geradoEm": "2026-12-23T21:11:16.494Z",
  "listas": [
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "7dd690887f8394735365eacd6fb089e67039afa79007b19e68a68f2c43485ac4",
+   "hash": "b2f1d8b662b24b67b019e5d92992b7f23d917453c597acc403e7c4626ccd186a",
    "arquivo": "wv-tv.bin"
   },
   {
    "id": "iptv-novas",
    "nome": "IPTV Novas",
-   "hash": "11cb0f927b5f44db0273da822f45933cabc1ef72deac5665a6dcd501cc6dfc58",
+   "hash": "3ccf8038645821f00c117d289a857199159d7ea98b54c20e6e64c8b34c11808d",
    "arquivo": "iptv-novas.bin"
   },
   {
@@ -29,7 +29,7 @@
   {
    "id": "br1",
    "nome": "BR1",
-   "hash": "362deb45bcc99eae573465ddbe125c3dc2e499735c17feaa306f201e6202903b",
+   "hash": "ee4c12653a3a6e174b4e25ddb32898f611835ee37c6d60f96330e85ad0a51c5d",
    "arquivo": "br1.bin"
   },
   {
