@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T20:07:03.148Z",
+ "geradoEm": "2026-12-24T20:17:31.444Z",
  "listas": [
   {
    "id": "lista-wv",
    "nome": "Lista WV",
-   "hash": "de3b592f4abd2cb213019a3b452e8f1a2c6aeb66319e77b167c2e0b471737759",
+   "hash": "a2a94057ab6b0625928663ac3c9659af24f4c3d84fa9da3d0f11e71485e69b45",
    "arquivo": "lista-wv.bin",
    "partesB64": [
     "lista-wv.bin.b64.parte1",
@@ -22,7 +22,7 @@
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "f9877269ecd5ecc3352f7e813649538969fbcdeb5dda45ab25a63caf5d31cae1",
+   "hash": "21f2ec03981ff0a6384e8ea66fb8cd8b1755e7fa49b5c9260cea90f27d5a4bee",
    "arquivo": "wv-tv.bin",
    "partesB64": [
     "wv-tv.bin.b64.parte1",
@@ -74,7 +74,7 @@
   {
    "id": "br1",
    "nome": "BR1",
-   "hash": "5f796e95d6df5c1575dad08417610fee103d59054e6b58b4bdf31c9f285d11c2",
+   "hash": "f7cd086d01fbb6011198cbcc688b2845aab86986c054f42bce0e3e9ea1d023ce",
    "arquivo": "br1.bin",
    "partesB64": [
     "br1.bin.b64.parte1",
