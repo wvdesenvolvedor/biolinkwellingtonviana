@@ -1,18 +1,53 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-23T21:11:16.494Z",
+ "geradoEm": "2026-12-24T18:50:14.163Z",
  "listas": [
+  {
+   "id": "lista-wv",
+   "nome": "Lista WV",
+   "hash": "d7998a14aae7208120f9087b5dc3384d4a599d9a504eddd61bd0dcd2d092a65c",
+   "arquivo": "lista-wv.bin",
+   "partesB64": [
+    "lista-wv.bin.b64.parte1",
+    "lista-wv.bin.b64.parte2",
+    "lista-wv.bin.b64.parte3",
+    "lista-wv.bin.b64.parte4",
+    "lista-wv.bin.b64.parte5",
+    "lista-wv.bin.b64.parte6",
+    "lista-wv.bin.b64.parte7",
+    "lista-wv.bin.b64.parte8",
+    "lista-wv.bin.b64.parte9"
+   ]
+  },
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "b2f1d8b662b24b67b019e5d92992b7f23d917453c597acc403e7c4626ccd186a",
-   "arquivo": "wv-tv.bin"
+   "hash": "cfbce2b79aebb1a623cb6ad947afe47551567ad3fa9808e0d950d8ce70f93d3c",
+   "arquivo": "wv-tv.bin",
+   "partesB64": [
+    "wv-tv.bin.b64.parte1",
+    "wv-tv.bin.b64.parte2",
+    "wv-tv.bin.b64.parte3",
+    "wv-tv.bin.b64.parte4",
+    "wv-tv.bin.b64.parte5",
+    "wv-tv.bin.b64.parte6",
+    "wv-tv.bin.b64.parte7",
+    "wv-tv.bin.b64.parte8",
+    "wv-tv.bin.b64.parte9",
+    "wv-tv.bin.b64.parte10",
+    "wv-tv.bin.b64.parte11",
+    "wv-tv.bin.b64.parte12",
+    "wv-tv.bin.b64.parte13"
+   ]
   },
   {
    "id": "iptv-novas",
    "nome": "IPTV Novas",
-   "hash": "3ccf8038645821f00c117d289a857199159d7ea98b54c20e6e64c8b34c11808d",
-   "arquivo": "iptv-novas.bin"
+   "hash": "f5fa52c8a1f87ec0deaf9448da97b3ecb97bf965e7515e5603ec6f9b68751534",
+   "arquivo": "iptv-novas.bin",
+   "partesB64": [
+    "iptv-novas.bin.b64.parte1"
+   ]
   },
   {
    "id": "pluto-tv-brasil",
@@ -29,8 +64,16 @@
   {
    "id": "br1",
    "nome": "BR1",
-   "hash": "ee4c12653a3a6e174b4e25ddb32898f611835ee37c6d60f96330e85ad0a51c5d",
-   "arquivo": "br1.bin"
+   "hash": "87992717a051bd4b57603533137d09ebe39bf0f2c083caab4aa4cdb5722b4daa",
+   "arquivo": "br1.bin",
+   "partesB64": [
+    "br1.bin.b64.parte1",
+    "br1.bin.b64.parte2",
+    "br1.bin.b64.parte3",
+    "br1.bin.b64.parte4",
+    "br1.bin.b64.parte5",
+    "br1.bin.b64.parte6"
+   ]
   },
   {
    "id": "tv-legal",
