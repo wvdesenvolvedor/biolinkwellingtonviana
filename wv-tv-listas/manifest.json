@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T20:30:01.468Z",
+ "geradoEm": "2026-12-24T20:36:04.579Z",
  "listas": [
   {
    "id": "lista-wv",
    "nome": "Lista WV",
-   "hash": "7caf5671a9c898c3fcb8ddcbe9e6188e17016a344138f247167c3867795e6899",
+   "hash": "ef6bb3b4b1068ea737ea723604f789f4d8109ab8b8cb42515cbb495d9e176715",
    "arquivo": "lista-wv.bin",
    "partesB64": [
     "lista-wv.bin.b64.parte1",
@@ -21,7 +21,7 @@
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "4513bf5a7b71078ecbd96352eb6b59fb184f417332747c90e3d27ddce1633c1c",
+   "hash": "1eead52fc5a4d704cb3f0d69483c4172cf0083cdeba9d7fb167b30ff0f583a5f",
    "arquivo": "wv-tv.bin",
    "partesB64": [
     "wv-tv.bin.b64.parte1",
