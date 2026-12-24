@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T20:17:31.444Z",
+ "geradoEm": "2026-12-24T20:30:01.468Z",
  "listas": [
   {
    "id": "lista-wv",
    "nome": "Lista WV",
-   "hash": "a2a94057ab6b0625928663ac3c9659af24f4c3d84fa9da3d0f11e71485e69b45",
+   "hash": "7caf5671a9c898c3fcb8ddcbe9e6188e17016a344138f247167c3867795e6899",
    "arquivo": "lista-wv.bin",
    "partesB64": [
     "lista-wv.bin.b64.parte1",
@@ -15,14 +15,13 @@
     "lista-wv.bin.b64.parte5",
     "lista-wv.bin.b64.parte6",
     "lista-wv.bin.b64.parte7",
-    "lista-wv.bin.b64.parte8",
-    "lista-wv.bin.b64.parte9"
+    "lista-wv.bin.b64.parte8"
    ]
   },
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "21f2ec03981ff0a6384e8ea66fb8cd8b1755e7fa49b5c9260cea90f27d5a4bee",
+   "hash": "4513bf5a7b71078ecbd96352eb6b59fb184f417332747c90e3d27ddce1633c1c",
    "arquivo": "wv-tv.bin",
    "partesB64": [
     "wv-tv.bin.b64.parte1",
@@ -36,8 +35,7 @@
     "wv-tv.bin.b64.parte9",
     "wv-tv.bin.b64.parte10",
     "wv-tv.bin.b64.parte11",
-    "wv-tv.bin.b64.parte12",
-    "wv-tv.bin.b64.parte13"
+    "wv-tv.bin.b64.parte12"
    ]
   },
   {
@@ -58,7 +56,7 @@
   {
    "id": "filmes",
    "nome": "FILMES",
-   "hash": "315352869b3748cca97288053014f31636889e4e8621d3a2a69a599f62778538",
+   "hash": "95244edc67401512029a0db012ddcd09a770377d0d00ed903745e9599e9b8cd8",
    "arquivo": "filmes.bin",
    "partesB64": [
     "filmes.bin.b64.parte1",
@@ -74,15 +72,14 @@
   {
    "id": "br1",
    "nome": "BR1",
-   "hash": "f7cd086d01fbb6011198cbcc688b2845aab86986c054f42bce0e3e9ea1d023ce",
+   "hash": "bff14654739382d24e644cd6374a254703d170bdb2b2f95c97533c265e54632b",
    "arquivo": "br1.bin",
    "partesB64": [
     "br1.bin.b64.parte1",
     "br1.bin.b64.parte2",
     "br1.bin.b64.parte3",
     "br1.bin.b64.parte4",
-    "br1.bin.b64.parte5",
-    "br1.bin.b64.parte6"
+    "br1.bin.b64.parte5"
    ]
   },
   {
