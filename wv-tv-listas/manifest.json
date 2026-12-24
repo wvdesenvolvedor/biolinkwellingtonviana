@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T18:50:14.163Z",
+ "geradoEm": "2026-12-24T20:07:03.148Z",
  "listas": [
   {
    "id": "lista-wv",
    "nome": "Lista WV",
-   "hash": "d7998a14aae7208120f9087b5dc3384d4a599d9a504eddd61bd0dcd2d092a65c",
+   "hash": "de3b592f4abd2cb213019a3b452e8f1a2c6aeb66319e77b167c2e0b471737759",
    "arquivo": "lista-wv.bin",
    "partesB64": [
     "lista-wv.bin.b64.parte1",
@@ -22,7 +22,7 @@
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "cfbce2b79aebb1a623cb6ad947afe47551567ad3fa9808e0d950d8ce70f93d3c",
+   "hash": "f9877269ecd5ecc3352f7e813649538969fbcdeb5dda45ab25a63caf5d31cae1",
    "arquivo": "wv-tv.bin",
    "partesB64": [
     "wv-tv.bin.b64.parte1",
@@ -43,7 +43,7 @@
   {
    "id": "iptv-novas",
    "nome": "IPTV Novas",
-   "hash": "f5fa52c8a1f87ec0deaf9448da97b3ecb97bf965e7515e5603ec6f9b68751534",
+   "hash": "c6505ce381806ff4837823a43536e43f29a9e287d97db20a5d6bca9731a9ebaa",
    "arquivo": "iptv-novas.bin",
    "partesB64": [
     "iptv-novas.bin.b64.parte1"
@@ -58,13 +58,23 @@
   {
    "id": "filmes",
    "nome": "FILMES",
-   "hash": "5b1055f733dcbf67583e2baa57399d58ce9d15503ff0d708dc99c62ce252fb36",
-   "arquivo": "filmes.bin"
+   "hash": "315352869b3748cca97288053014f31636889e4e8621d3a2a69a599f62778538",
+   "arquivo": "filmes.bin",
+   "partesB64": [
+    "filmes.bin.b64.parte1",
+    "filmes.bin.b64.parte2",
+    "filmes.bin.b64.parte3",
+    "filmes.bin.b64.parte4",
+    "filmes.bin.b64.parte5",
+    "filmes.bin.b64.parte6",
+    "filmes.bin.b64.parte7",
+    "filmes.bin.b64.parte8"
+   ]
   },
   {
    "id": "br1",
    "nome": "BR1",
-   "hash": "87992717a051bd4b57603533137d09ebe39bf0f2c083caab4aa4cdb5722b4daa",
+   "hash": "5f796e95d6df5c1575dad08417610fee103d59054e6b58b4bdf31c9f285d11c2",
    "arquivo": "br1.bin",
    "partesB64": [
     "br1.bin.b64.parte1",
