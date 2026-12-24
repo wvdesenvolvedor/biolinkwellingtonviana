@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T22:58:19.282Z",
+ "geradoEm": "2026-12-24T23:40:29.127Z",
  "listas": [
   {
    "id": "lista-wv",
    "nome": "Lista WV",
-   "hash": "b0b00e6c6525683b943c93983746ec1bafae43836708ca6632b62f6870333028",
+   "hash": "ced068989130025d95fc806e7796d81aa1a3a35ad4d71f989bbbf95208c13fd3",
    "arquivo": "lista-wv.bin",
    "partesB64": [
     "lista-wv.bin.b64.parte1",
