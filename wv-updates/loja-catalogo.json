@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T18:14:44.715Z",
+ "gerado": "2026-12-25T23:09:17.879571Z",
  "apps": [
   {
    "id": "tv-cliente",
-   "nome": "WV TV",
-   "desc": "Canais ao vivo, logo neon na tarja",
+   "nome": "WV TV Oficial",
+   "desc": "Só categorias e canais, atualização automática",
    "cat": "tv",
    "tv": 1,
    "pkg": "com.wv.tv",
@@ -430,8 +430,8 @@
   },
   {
    "id": "calculadora",
-   "nome": "WV Calculadora",
-   "desc": "Calculadora simples",
+   "nome": "WV Calculadora Pro",
+   "desc": "Número por extenso • R$ 9,90 vitalícia",
    "cat": "uteis",
    "pkg": "com.wv.calculadora",
    "cor": "#334155",
