@@ -1,5 +1,5 @@
 {
- "versao": 1,
+ "versao": 2,
  "apps": [
   {
    "id": "tv-cliente",
@@ -12,28 +12,6 @@
    "ini": "TV",
    "logo": 1,
    "destaque": 1
-  },
-  {
-   "id": "tv-lite",
-   "nome": "WV TV Lite",
-   "desc": "Versão leve pra TV antiga",
-   "cat": "tv",
-   "tv": 1,
-   "pkg": "com.wv.tv.lite",
-   "cor": "#2563eb",
-   "ini": "Lite"
-  },
-  {
-   "nome": "Instagram",
-   "desc": "Fotos, reels e stories (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.instagram.android"
-   ],
-   "cor": "#c026d3",
-   "ini": "IG"
   },
   {
    "nome": "YouTube",
@@ -49,92 +27,24 @@
    "ini": "▶"
   },
   {
-   "nome": "Netflix",
-   "desc": "Filmes e séries (oficial)",
+   "nome": "SmartTube",
+   "desc": "YouTube pra TV e TV Box (abre se já tiver)",
    "cat": "streaming",
    "tv": 1,
    "oficial": 1,
    "pkgs": [
-    "com.netflix.ninja",
-    "com.netflix.mediaclient"
+    "com.teamsmart.videomanager.tv",
+    "com.liskovsoft.smarttubetv.beta",
+    "com.liskovsoft.smarttubetv",
+    "app.smarttube.fdroid"
    ],
-   "cor": "#7f1d1d",
-   "ini": "N"
-  },
-  {
-   "nome": "Globoplay",
-   "desc": "Novelas, BBB e futebol (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.globo.globotv"
-   ],
-   "cor": "#b91c1c",
-   "ini": "G"
-  },
-  {
-   "nome": "Prime Video",
-   "desc": "Filmes e séries Amazon (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.amazon.amazonvideo.livingroom",
-    "com.amazon.avod.thirdpartyclient"
-   ],
-   "cor": "#0369a1",
-   "ini": "PV"
-  },
-  {
-   "nome": "Disney+",
-   "desc": "Disney, Pixar e Marvel (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.disney.disneyplus"
-   ],
-   "cor": "#1e3a8a",
-   "ini": "D+"
-  },
-  {
-   "nome": "Max",
-   "desc": "HBO e Warner (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.wbd.stream",
-    "com.hbo.hbonow"
-   ],
-   "cor": "#312e81",
-   "ini": "Max"
-  },
-  {
-   "nome": "Spotify",
-   "desc": "Música e podcasts (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "com.spotify.tv.android",
-    "com.spotify.music"
-   ],
-   "cor": "#15803d",
-   "ini": "♫"
-  },
-  {
-   "nome": "Pluto TV",
-   "desc": "Canais grátis ao vivo (oficial)",
-   "cat": "streaming",
-   "tv": 1,
-   "oficial": 1,
-   "pkgs": [
-    "tv.pluto.android"
-   ],
-   "cor": "#6d28d9",
-   "ini": "Pluto"
+   "cor": "#2563eb",
+   "ini": "ST",
+   "semLoja": 1,
+   "rotulos": [
+    "SmartTube",
+    "SmartTube Beta"
+   ]
   },
   {
    "nome": "Mercado Play",
@@ -147,6 +57,87 @@
    ],
    "cor": "#eab308",
    "ini": "MP"
+  },
+  {
+   "nome": "Globoplay",
+   "desc": "Novelas, BBB e futebol (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.globo.globotv"
+   ],
+   "cor": "#e11d63",
+   "ini": "G"
+  },
+  {
+   "nome": "Velo Play",
+   "desc": "Filmes e séries (abre se já tiver)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.global.veloplaytv",
+    "com.global.veloplaymob"
+   ],
+   "cor": "#7c3aed",
+   "ini": "VP",
+   "semLoja": 1,
+   "rotulos": [
+    "Velo Play",
+    "VeloPlay"
+   ]
+  },
+  {
+   "nome": "Every Cine",
+   "desc": "Filmes e séries (abre se já tiver)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.android.everycine.tv",
+    "com.android.everycine.mob"
+   ],
+   "cor": "#0d9488",
+   "ini": "EC",
+   "semLoja": 1,
+   "rotulos": [
+    "Every Cine"
+   ]
+  },
+  {
+   "nome": "Clip Master",
+   "desc": "App de TV (oficial) — Android 7+",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.ccmmvc.clipmaster"
+   ],
+   "cor": "#ea580c",
+   "ini": "CM",
+   "rotulos": [
+    "ClipMaster",
+    "Clip Master"
+   ]
+  },
+  {
+   "nome": "Odeon Vod",
+   "desc": "Filmes e séries (abre se já tiver)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.odeonvod.app",
+    "com.odeon.playvod"
+   ],
+   "cor": "#6d6fc4",
+   "ini": "OV",
+   "semLoja": 1,
+   "rotulos": [
+    "Odeon Vod",
+    "Odeon VOD"
+   ]
   },
   {
    "id": "explorer",
@@ -169,11 +160,109 @@
    "ini": "⇄"
   },
   {
+   "id": "tv-lite",
+   "nome": "WV TV Lite",
+   "desc": "Versão leve pra TV antiga",
+   "cat": "tv",
+   "tv": 0,
+   "pkg": "com.wv.tv.lite",
+   "cor": "#2563eb",
+   "ini": "Lite"
+  },
+  {
+   "nome": "Instagram",
+   "desc": "Fotos, reels e stories (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.instagram.android"
+   ],
+   "cor": "#c026d3",
+   "ini": "IG"
+  },
+  {
+   "nome": "Netflix",
+   "desc": "Filmes e séries (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.netflix.ninja",
+    "com.netflix.mediaclient"
+   ],
+   "cor": "#7f1d1d",
+   "ini": "N"
+  },
+  {
+   "nome": "Prime Video",
+   "desc": "Filmes e séries Amazon (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.amazon.amazonvideo.livingroom",
+    "com.amazon.avod.thirdpartyclient"
+   ],
+   "cor": "#0369a1",
+   "ini": "PV"
+  },
+  {
+   "nome": "Disney+",
+   "desc": "Disney, Pixar e Marvel (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.disney.disneyplus"
+   ],
+   "cor": "#1e3a8a",
+   "ini": "D+"
+  },
+  {
+   "nome": "Max",
+   "desc": "HBO e Warner (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.wbd.stream",
+    "com.hbo.hbonow"
+   ],
+   "cor": "#312e81",
+   "ini": "Max"
+  },
+  {
+   "nome": "Spotify",
+   "desc": "Música e podcasts (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "com.spotify.tv.android",
+    "com.spotify.music"
+   ],
+   "cor": "#15803d",
+   "ini": "♫"
+  },
+  {
+   "nome": "Pluto TV",
+   "desc": "Canais grátis ao vivo (oficial)",
+   "cat": "streaming",
+   "tv": 0,
+   "oficial": 1,
+   "pkgs": [
+    "tv.pluto.android"
+   ],
+   "cor": "#6d28d9",
+   "ini": "Pluto"
+  },
+  {
    "id": "hub",
    "nome": "WV Hub",
    "desc": "Todos os apps num lugar só",
    "cat": "uteis",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.hub",
    "cor": "#db2777",
    "ini": "Hub"
@@ -183,7 +272,7 @@
    "nome": "WV Download",
    "desc": "Baixar vídeos e arquivos",
    "cat": "uteis",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.download",
    "cor": "#ea580c",
    "ini": "⬇"
@@ -193,7 +282,7 @@
    "nome": "WV Configurações",
    "desc": "Atalhos e proteção do aparelho",
    "cat": "uteis",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.atalhoprotecao",
    "cor": "#475569",
    "ini": "⚙"
@@ -203,7 +292,7 @@
    "nome": "WV Launcher",
    "desc": "Tela inicial simples e grande",
    "cat": "uteis",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.launcher",
    "cor": "#0f766e",
    "ini": "⌂"
@@ -213,7 +302,7 @@
    "nome": "WV Snake",
    "desc": "Cobrinha online com robôs",
    "cat": "jogos",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.snake",
    "cor": "#16a34a",
    "ini": "🐍"
@@ -223,7 +312,7 @@
    "nome": "Foge da Fiscalização",
    "desc": "Jogo de fuga divertido",
    "cat": "jogos",
-   "tv": 1,
+   "tv": 0,
    "pkg": "com.wv.foge",
    "cor": "#ca8a04",
    "ini": "🏃"
@@ -235,7 +324,8 @@
    "cat": "loja",
    "pkg": "com.wv.pdv",
    "cor": "#92400e",
-   "ini": "PDV"
+   "ini": "PDV",
+   "tv": 0
   },
   {
    "id": "lista-compra",
@@ -244,7 +334,8 @@
    "cat": "loja",
    "pkg": "com.wv.listacompra",
    "cor": "#15803d",
-   "ini": "🛒"
+   "ini": "🛒",
+   "tv": 0
   },
   {
    "id": "iq-cliente",
@@ -253,7 +344,8 @@
    "cat": "robos",
    "pkg": "com.wv.sala.cliente",
    "cor": "#1d4ed8",
-   "ini": "IQ"
+   "ini": "IQ",
+   "tv": 0
   },
   {
    "id": "quotex-cliente",
@@ -262,7 +354,8 @@
    "cat": "robos",
    "pkg": "com.wv.m15quotex.cliente",
    "cor": "#065f46",
-   "ini": "QX"
+   "ini": "QX",
+   "tv": 0
   },
   {
    "id": "ebinex-cliente",
@@ -271,7 +364,8 @@
    "cat": "robos",
    "pkg": "com.wv.ebinex.cliente",
    "cor": "#6d28d9",
-   "ini": "EB"
+   "ini": "EB",
+   "tv": 0
   },
   {
    "id": "cripto",
@@ -280,7 +374,8 @@
    "cat": "uteis",
    "pkg": "com.wv.cripto",
    "cor": "#b45309",
-   "ini": "₿"
+   "ini": "₿",
+   "tv": 0
   },
   {
    "id": "play-store",
@@ -289,7 +384,8 @@
    "cat": "uteis",
    "pkg": "com.wv.playstore",
    "cor": "#0e7490",
-   "ini": "▶"
+   "ini": "▶",
+   "tv": 0
   },
   {
    "id": "despertador",
@@ -298,7 +394,8 @@
    "cat": "uteis",
    "pkg": "com.wv.despertador",
    "cor": "#be185d",
-   "ini": "⏰"
+   "ini": "⏰",
+   "tv": 0
   },
   {
    "id": "figurinhas",
@@ -307,7 +404,8 @@
    "cat": "uteis",
    "pkg": "com.wv.figurinhas",
    "cor": "#9333ea",
-   "ini": "💬"
+   "ini": "💬",
+   "tv": 0
   },
   {
    "id": "video",
@@ -316,7 +414,8 @@
    "cat": "uteis",
    "pkg": "com.wv.video",
    "cor": "#dc2626",
-   "ini": "🎬"
+   "ini": "🎬",
+   "tv": 0
   },
   {
    "id": "banner",
@@ -325,7 +424,8 @@
    "cat": "uteis",
    "pkg": "com.wv.bannerfrases",
    "cor": "#c026d3",
-   "ini": "🖼"
+   "ini": "🖼",
+   "tv": 0
   },
   {
    "id": "calculadora",
@@ -334,7 +434,8 @@
    "cat": "uteis",
    "pkg": "com.wv.calculadora",
    "cor": "#334155",
-   "ini": "🧮"
+   "ini": "🧮",
+   "tv": 0
   }
  ]
 }
