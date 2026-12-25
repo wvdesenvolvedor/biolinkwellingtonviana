@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-24T23:52:04.539181Z",
+ "geradoEm": "2026-12-25T09:47:16.896Z",
  "listas": [
   {
    "id": "lista-wv",
@@ -21,7 +21,7 @@
   {
    "id": "wv-tv",
    "nome": "WV-TV",
-   "hash": "1eead52fc5a4d704cb3f0d69483c4172cf0083cdeba9d7fb167b30ff0f583a5f",
+   "hash": "b2f1d8b662b24b67b019e5d92992b7f23d917453c597acc403e7c4626ccd186a",
    "arquivo": "wv-tv.bin",
    "partesB64": [
     "wv-tv.bin.b64.parte1",
@@ -35,7 +35,8 @@
     "wv-tv.bin.b64.parte9",
     "wv-tv.bin.b64.parte10",
     "wv-tv.bin.b64.parte11",
-    "wv-tv.bin.b64.parte12"
+    "wv-tv.bin.b64.parte12",
+    "wv-tv.bin.b64.parte13"
    ]
   },
   {
@@ -85,8 +86,17 @@
   {
    "id": "tv-legal",
    "nome": "TV Legal",
-   "url": "https://tv.meuted.io/iptvlegal.m3u",
-   "hash": "26843baeac5e4a8e8a9b2f849eb19963bf49610a2a385c8e2dfa75f7df96b2d0"
+   "hash": "26843baeac5e4a8e8a9b2f849eb19963bf49610a2a385c8e2dfa75f7df96b2d0",
+   "url": "https://tv.meuted.io/iptvlegal.m3u"
+  },
+  {
+   "id": "mano-tv",
+   "nome": "Mano TV",
+   "hash": "db392ac0d2a6db1fe98bf004a5113ff4df56710839c65a2af0a38d48539e4cf9",
+   "arquivo": "mano-tv.bin",
+   "partesB64": [
+    "mano-tv.bin.b64.parte1"
+   ]
   }
  ]
 }
