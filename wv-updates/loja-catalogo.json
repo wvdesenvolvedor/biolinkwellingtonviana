@@ -24,6 +24,18 @@
    "ini": "Lite"
   },
   {
+   "nome": "Instagram",
+   "desc": "Fotos, reels e stories (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.instagram.android"
+   ],
+   "cor": "#c026d3",
+   "ini": "IG"
+  },
+  {
    "nome": "YouTube",
    "desc": "Vídeos e música (oficial)",
    "cat": "streaming",
