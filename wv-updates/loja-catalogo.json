@@ -1,0 +1,328 @@
+{
+ "versao": 1,
+ "apps": [
+  {
+   "id": "tv-cliente",
+   "nome": "WV TV",
+   "desc": "Canais ao vivo, logo neon na tarja",
+   "cat": "tv",
+   "tv": 1,
+   "pkg": "com.wv.tv",
+   "cor": "#0b5ed7",
+   "ini": "TV",
+   "logo": 1,
+   "destaque": 1
+  },
+  {
+   "id": "tv-lite",
+   "nome": "WV TV Lite",
+   "desc": "Versão leve pra TV antiga",
+   "cat": "tv",
+   "tv": 1,
+   "pkg": "com.wv.tv.lite",
+   "cor": "#2563eb",
+   "ini": "Lite"
+  },
+  {
+   "nome": "YouTube",
+   "desc": "Vídeos e música (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.google.android.youtube.tv",
+    "com.google.android.youtube"
+   ],
+   "cor": "#c81e1e",
+   "ini": "▶"
+  },
+  {
+   "nome": "Netflix",
+   "desc": "Filmes e séries (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.netflix.ninja",
+    "com.netflix.mediaclient"
+   ],
+   "cor": "#7f1d1d",
+   "ini": "N"
+  },
+  {
+   "nome": "Globoplay",
+   "desc": "Novelas, BBB e futebol (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.globo.globotv"
+   ],
+   "cor": "#b91c1c",
+   "ini": "G"
+  },
+  {
+   "nome": "Prime Video",
+   "desc": "Filmes e séries Amazon (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.amazon.amazonvideo.livingroom",
+    "com.amazon.avod.thirdpartyclient"
+   ],
+   "cor": "#0369a1",
+   "ini": "PV"
+  },
+  {
+   "nome": "Disney+",
+   "desc": "Disney, Pixar e Marvel (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.disney.disneyplus"
+   ],
+   "cor": "#1e3a8a",
+   "ini": "D+"
+  },
+  {
+   "nome": "Max",
+   "desc": "HBO e Warner (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.wbd.stream",
+    "com.hbo.hbonow"
+   ],
+   "cor": "#312e81",
+   "ini": "Max"
+  },
+  {
+   "nome": "Spotify",
+   "desc": "Música e podcasts (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.spotify.tv.android",
+    "com.spotify.music"
+   ],
+   "cor": "#15803d",
+   "ini": "♫"
+  },
+  {
+   "nome": "Pluto TV",
+   "desc": "Canais grátis ao vivo (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "tv.pluto.android"
+   ],
+   "cor": "#6d28d9",
+   "ini": "Pluto"
+  },
+  {
+   "nome": "Mercado Play",
+   "desc": "Filmes grátis no app Mercado Livre (oficial)",
+   "cat": "streaming",
+   "tv": 1,
+   "oficial": 1,
+   "pkgs": [
+    "com.mercadolibre"
+   ],
+   "cor": "#eab308",
+   "ini": "MP"
+  },
+  {
+   "id": "explorer",
+   "nome": "WV Explorer",
+   "desc": "Arquivos, fotos e duplicados",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.explorer",
+   "cor": "#7c3aed",
+   "ini": "EX"
+  },
+  {
+   "id": "transferir",
+   "nome": "WV Transferir",
+   "desc": "Enviar arquivo pelo Wi-Fi",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.transferir",
+   "cor": "#0891b2",
+   "ini": "⇄"
+  },
+  {
+   "id": "hub",
+   "nome": "WV Hub",
+   "desc": "Todos os apps num lugar só",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.hub",
+   "cor": "#db2777",
+   "ini": "Hub"
+  },
+  {
+   "id": "download",
+   "nome": "WV Download",
+   "desc": "Baixar vídeos e arquivos",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.download",
+   "cor": "#ea580c",
+   "ini": "⬇"
+  },
+  {
+   "id": "configuracoes",
+   "nome": "WV Configurações",
+   "desc": "Atalhos e proteção do aparelho",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.atalhoprotecao",
+   "cor": "#475569",
+   "ini": "⚙"
+  },
+  {
+   "id": "launcher",
+   "nome": "WV Launcher",
+   "desc": "Tela inicial simples e grande",
+   "cat": "uteis",
+   "tv": 1,
+   "pkg": "com.wv.launcher",
+   "cor": "#0f766e",
+   "ini": "⌂"
+  },
+  {
+   "id": "snake",
+   "nome": "WV Snake",
+   "desc": "Cobrinha online com robôs",
+   "cat": "jogos",
+   "tv": 1,
+   "pkg": "com.wv.snake",
+   "cor": "#16a34a",
+   "ini": "🐍"
+  },
+  {
+   "id": "foge",
+   "nome": "Foge da Fiscalização",
+   "desc": "Jogo de fuga divertido",
+   "cat": "jogos",
+   "tv": 1,
+   "pkg": "com.wv.foge",
+   "cor": "#ca8a04",
+   "ini": "🏃"
+  },
+  {
+   "id": "pdv",
+   "nome": "WV PDV",
+   "desc": "Caixa e gestão do empório",
+   "cat": "loja",
+   "pkg": "com.wv.pdv",
+   "cor": "#92400e",
+   "ini": "PDV"
+  },
+  {
+   "id": "lista-compra",
+   "nome": "WV Lista de Compra",
+   "desc": "Comparador de atacado e margem",
+   "cat": "loja",
+   "pkg": "com.wv.listacompra",
+   "cor": "#15803d",
+   "ini": "🛒"
+  },
+  {
+   "id": "iq-cliente",
+   "nome": "WV Sala IQ Cliente",
+   "desc": "Robô IQ Option (cliente)",
+   "cat": "robos",
+   "pkg": "com.wv.sala.cliente",
+   "cor": "#1d4ed8",
+   "ini": "IQ"
+  },
+  {
+   "id": "quotex-cliente",
+   "nome": "WV Quotex Cliente",
+   "desc": "Robô Quotex (cliente)",
+   "cat": "robos",
+   "pkg": "com.wv.m15quotex.cliente",
+   "cor": "#065f46",
+   "ini": "QX"
+  },
+  {
+   "id": "ebinex-cliente",
+   "nome": "WV Ebinex Cliente",
+   "desc": "Robô Ebinex DEMO (cliente)",
+   "cat": "robos",
+   "pkg": "com.wv.ebinex.cliente",
+   "cor": "#6d28d9",
+   "ini": "EB"
+  },
+  {
+   "id": "cripto",
+   "nome": "WV Cripto",
+   "desc": "Comparar corretoras e preços",
+   "cat": "uteis",
+   "pkg": "com.wv.cripto",
+   "cor": "#b45309",
+   "ini": "₿"
+  },
+  {
+   "id": "play-store",
+   "nome": "WV Play Store",
+   "desc": "Guia pra publicar seu app",
+   "cat": "uteis",
+   "pkg": "com.wv.playstore",
+   "cor": "#0e7490",
+   "ini": "▶"
+  },
+  {
+   "id": "despertador",
+   "nome": "WV Despertador",
+   "desc": "Alarmes simples",
+   "cat": "uteis",
+   "pkg": "com.wv.despertador",
+   "cor": "#be185d",
+   "ini": "⏰"
+  },
+  {
+   "id": "figurinhas",
+   "nome": "WV Figurinhas",
+   "desc": "Pacotes de figurinhas",
+   "cat": "uteis",
+   "pkg": "com.wv.figurinhas",
+   "cor": "#9333ea",
+   "ini": "💬"
+  },
+  {
+   "id": "video",
+   "nome": "WV Vídeo",
+   "desc": "Editar e montar vídeos",
+   "cat": "uteis",
+   "pkg": "com.wv.video",
+   "cor": "#dc2626",
+   "ini": "🎬"
+  },
+  {
+   "id": "banner",
+   "nome": "WV Banner",
+   "desc": "Banners e frases prontas",
+   "cat": "uteis",
+   "pkg": "com.wv.bannerfrases",
+   "cor": "#c026d3",
+   "ini": "🖼"
+  },
+  {
+   "id": "calculadora",
+   "nome": "WV Calculadora",
+   "desc": "Calculadora simples",
+   "cat": "uteis",
+   "pkg": "com.wv.calculadora",
+   "cor": "#334155",
+   "ini": "🧮"
+  }
+ ]
+}
