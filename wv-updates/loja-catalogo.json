@@ -1,5 +1,6 @@
 {
- "versao": 2,
+ "versao": 1,
+ "gerado": "2026-12-25T18:14:44.715Z",
  "apps": [
   {
    "id": "tv-cliente",
