@@ -1,0 +1,37 @@
+{
+ "v": 1,
+ "emitido": 29971829,
+ "apps": {
+  "calculadora": {
+   "nome": "WV Calculadora Pro",
+   "ligado": true,
+   "dias": 2
+  },
+  "tv-cliente": {
+   "nome": "WV-TV Cliente",
+   "ligado": true,
+   "dias": 2
+  },
+  "pdv": {
+   "nome": "WV PDV Cliente",
+   "ligado": true,
+   "dias": 2
+  },
+  "iq-cliente": {
+   "nome": "Robô IQ Cliente",
+   "ligado": true,
+   "dias": 2
+  },
+  "quotex-cliente": {
+   "nome": "Robô Quotex Cliente",
+   "ligado": true,
+   "dias": 2
+  },
+  "ebinex-cliente": {
+   "nome": "Robô Ebinex Cliente",
+   "ligado": true,
+   "dias": 2
+  }
+ },
+ "assinatura": "DsrdCrlWVyhpmLrudeDjZQa-puHqkdB_3uGNoioFOp_Jj8plOFtnsva9HcqRe52pwQVLH6iBn4Dr4USuStmBvQ"
+}
