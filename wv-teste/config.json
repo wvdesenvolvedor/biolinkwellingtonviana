@@ -1,6 +1,6 @@
 {
  "v": 1,
- "emitido": 29972867,
+ "emitido": 29975957,
  "apps": {
   "calculadora": {
    "nome": "WV Calculadora Pro",
@@ -31,9 +31,14 @@
    "nome": "Robô Ebinex Cliente",
    "ligado": true,
    "dias": 2
+  },
+  "wv-toques": {
+   "nome": "WV Toques",
+   "ligado": true,
+   "dias": 2
   }
  },
- "assinatura": "lXhNqahs65QUQFblEZmgkPPLUxF-9SZMk-F-Ur3_yEtvx3jMw2warbtDsDsDHruvvA2jg778e8Ss8X9M7rnjyA",
+ "assinatura": "7VjyMtOs4k_KRWK53p4eAiNVIEnBdFpjez_7Z4QchZ5TBPKI_FWGP7Fm9MYbKVMQ6mtXMqqA9nPmh858f9FRtA",
  "mensagens": {
   "141e44ece2b25e19f2a5b9d3b4be07d1": {
    "app": "calculadora",
@@ -43,5 +48,5 @@
    "dados": "TiMIapqf-b5mvbCDzqjUaAkdpjxiwxWSLuh1qm3YRF_dUQfpto620M7Hy1VxJclDISs"
   }
  },
- "mensagensAssinatura": "eWOKCvp6SuJ0yGK8B_6Hahl0NNcbaR7LlekHEyaiVY7oG0CuWTaiFKGG0vge9BaNLyqs6t67dNn677sayW6m7w"
+ "mensagensAssinatura": "MQFkp45IKVTkkhK4-fgFwb96f8_kAalvhZav6InbT3QJrib91EGyTlF28gPt2W2edfcWe0X2H_oelSmCTRJFdw"
 }
