@@ -1,6 +1,6 @@
 {
  "v": 1,
- "emitido": 29975957,
+ "emitido": 29976001,
  "apps": {
   "calculadora": {
    "nome": "WV Calculadora Pro",
@@ -18,17 +18,17 @@
    "dias": 2
   },
   "iq-cliente": {
-   "nome": "Robô IQ Cliente",
+   "nome": "Robô WV Trader 1 Cliente",
    "ligado": true,
    "dias": 2
   },
   "quotex-cliente": {
-   "nome": "Robô Quotex Cliente",
+   "nome": "Robô WV Trader 2 Cliente",
    "ligado": true,
    "dias": 2
   },
   "ebinex-cliente": {
-   "nome": "Robô Ebinex Cliente",
+   "nome": "Robô WV Trader 3 Cliente",
    "ligado": true,
    "dias": 2
   },
@@ -36,9 +36,14 @@
    "nome": "WV Toques",
    "ligado": true,
    "dias": 2
+  },
+  "seguidores": {
+   "nome": "WV Seguidores Pro",
+   "ligado": true,
+   "dias": 2
   }
  },
- "assinatura": "7VjyMtOs4k_KRWK53p4eAiNVIEnBdFpjez_7Z4QchZ5TBPKI_FWGP7Fm9MYbKVMQ6mtXMqqA9nPmh858f9FRtA",
+ "assinatura": "bg3fVAsVypKiN664IdQogQTAzbxt2Mh1wCMPuDnj1pVN9YGFFgBD9frlDue1dIViAiTzWhcdjsmAuwyAe3qF4Q",
  "mensagens": {
   "141e44ece2b25e19f2a5b9d3b4be07d1": {
    "app": "calculadora",
@@ -48,5 +53,5 @@
    "dados": "TiMIapqf-b5mvbCDzqjUaAkdpjxiwxWSLuh1qm3YRF_dUQfpto620M7Hy1VxJclDISs"
   }
  },
- "mensagensAssinatura": "MQFkp45IKVTkkhK4-fgFwb96f8_kAalvhZav6InbT3QJrib91EGyTlF28gPt2W2edfcWe0X2H_oelSmCTRJFdw"
+ "mensagensAssinatura": "eysPdKezg63tB7oeg1DRgayMm23nnGQxj5cg53fZ1ASbj5MkuExkbJ7pQtAkLLjEK1xUGLfQKiKcqWogkA9ROg"
 }
