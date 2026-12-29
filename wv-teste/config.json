@@ -1,6 +1,6 @@
 {
  "v": 1,
- "emitido": 29976001,
+ "emitido": 29976034,
  "apps": {
   "calculadora": {
    "nome": "WV Calculadora Pro",
@@ -41,9 +41,14 @@
    "nome": "WV Seguidores Pro",
    "ligado": true,
    "dias": 2
+  },
+  "wv-teclado": {
+   "nome": "WV Teclado",
+   "ligado": true,
+   "dias": 2
   }
  },
- "assinatura": "bg3fVAsVypKiN664IdQogQTAzbxt2Mh1wCMPuDnj1pVN9YGFFgBD9frlDue1dIViAiTzWhcdjsmAuwyAe3qF4Q",
+ "assinatura": "VTktg6PPb8DZoscRDcAcsXKGZ44HbaDQl_iMRHRXtGt_YJOQCkQHrl3P21e7qbNZ8Nw_BzZsOUae8R8DwHphgg",
  "mensagens": {
   "141e44ece2b25e19f2a5b9d3b4be07d1": {
    "app": "calculadora",
@@ -53,5 +58,5 @@
    "dados": "TiMIapqf-b5mvbCDzqjUaAkdpjxiwxWSLuh1qm3YRF_dUQfpto620M7Hy1VxJclDISs"
   }
  },
- "mensagensAssinatura": "eysPdKezg63tB7oeg1DRgayMm23nnGQxj5cg53fZ1ASbj5MkuExkbJ7pQtAkLLjEK1xUGLfQKiKcqWogkA9ROg"
+ "mensagensAssinatura": "W-l61VbrR9arjyJJvz1UEyslI8CdRh6mvma_3cAerNgC7XaxFikhBH5yznNVdeYJFczdSFTDW6XjY_dcWZrc-g"
 }
