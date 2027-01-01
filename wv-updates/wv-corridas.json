@@ -4,11 +4,11 @@
   "versionCode": 4,
   "versionName": "1.1.1",
   "arquivo": "WV-Corridas-v1.1.1.apk.b64",
-  "tamanho": 66361,
-  "sha256": "e9db02b5f5e75e8fac22f12648dc6b6a8d9c6fbf0f21f243a567f34e8bc25d2f",
+  "tamanho": 70457,
+  "sha256": "76c2c695172a15f9c86732c864c39a11d9c28b0ae64e389591aaab7113f1ae0a",
   "teste": {
     "ligado": true,
     "dias": 2
   },
-  "notes": "Correcao do canal de licenca e atualizacao online."
+  "notes": "Melhorias de estabilidade e licenca."
 }
