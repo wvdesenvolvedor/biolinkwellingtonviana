@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robô WV Trader — Cliente</title>
+<style>body{margin:0;font-family:system-ui,Arial;background:#0b0b0f;color:#fff;text-align:center;padding:28px 16px}h1{color:#f5c542;margin:8px 0}.sub{color:#ddd;max-width:560px;margin:0 auto 18px;line-height:1.5}.card{max-width:560px;margin:auto;background:#17171f;border:1px solid #f5c542;border-radius:18px;padding:22px}button{background:#ff7a00;color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:18px;font-weight:700;width:100%;cursor:pointer}button:disabled{opacity:.5}.ok{color:#37e08b}.warn{color:#ffd166;font-size:14px;line-height:1.5}ul{text-align:left;line-height:1.7}</style></head>
+<body><h1>Robô WV Trader</h1><p class="sub">Versão Cliente Android — 123 estratégias M1/M5/M15/M30/H1, catalogador automático, gerenciamento, stop loss e proteção de lucros.</p>
+<div class="card"><p id="ver">Carregando versão…</p>
+<ul><li>Cadastro no primeiro acesso: nome e telefone/WhatsApp</li><li>Teste grátis de 2 dias liberado no app</li><li>Licença ativada pelo vendedor após o teste</li></ul>
+<button id="dl" disabled>Baixar Robô WV Trader Cliente</button>
+<p id="st"></p>
+<p class="warn">⚠️ Aviso de risco: resultado passado não garante resultado futuro. Não há promessa de lucro. Teste primeiro na conta DEMO e opere com responsabilidade.</p>
+<p>@wv_wellingtonviana</p></div>
+<script>
+let app=null;
+async function sha(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+(async()=>{try{
+ const m=await (await fetch('manifest.json?t='+Date.now())).json();
+ const p=JSON.parse(atob(m.payload)); app=p.apps['iq-cliente'];
+ document.getElementById('ver').innerHTML='Versão <b>'+app.versaoExibicao+'</b> · Android';
+ document.getElementById('dl').disabled=false;
+}catch(e){document.getElementById('st').textContent='Erro ao carregar. Tente de novo.'}})();
+document.getElementById('dl').onclick=async()=>{
+ const b=document.getElementById('dl'),st=document.getElementById('st');b.disabled=true;st.textContent='Baixando…';
+ try{
+  let txt='';for(const parte of app.android.partes){st.textContent='Baixando parte…';txt+=await (await fetch(parte+'?t='+Date.now())).text()}
+  const bin=atob(txt.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  if(bytes.length!==app.android.tamanho||await sha(bytes.buffer)!==app.android.sha256)throw new Error('conferência');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  a.download=app.android.nome;a.click();st.innerHTML='<span class="ok">Download pronto. Abra o APK e instale.</span>';
+ }catch(e){st.textContent='Erro no download. Tente de novo.'}b.disabled=false};
+</script></body></html>
