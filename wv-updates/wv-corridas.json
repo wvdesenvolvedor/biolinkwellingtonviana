@@ -1,0 +1,14 @@
+{
+  "app": "wv-corridas",
+  "nome": "WV Corridas",
+  "versionCode": 3,
+  "versionName": "1.1.0",
+  "arquivo": "WV-Corridas-v1.1.0.apk.b64",
+  "tamanho": 66361,
+  "sha256": "cf1bc87b3683d373da4926d897230ee599ab3077023311b3431b9df44cd593d8",
+  "teste": {
+    "ligado": true,
+    "dias": 2
+  },
+  "notes": "Licenca com teste gratis e melhorias de estabilidade."
+}
