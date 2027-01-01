@@ -1,14 +1,14 @@
 {
   "app": "wv-corridas",
   "nome": "WV Corridas",
-  "versionCode": 5,
-  "versionName": "1.1.2",
-  "arquivo": "WV-Corridas-v1.1.2.apk.b64",
-  "tamanho": 70457,
-  "sha256": "a062143b39e57e50143011e4059fbfcec571c04fe3af306d1ff675c65ece1714",
+  "versionCode": 6,
+  "versionName": "1.1.3",
+  "arquivo": "WV-Corridas-v1.1.3.apk.b64",
+  "tamanho": 74553,
+  "sha256": "ce6f9a94e45146b16bc52bc658658edf0dccf2077f89a4b99f836fdadda6fb80",
   "teste": {
     "ligado": true,
     "dias": 2
   },
-  "notes": "Permissoes guiadas e melhorias de estabilidade."
+  "notes": "Cadastro simples no primeiro acesso e melhorias de estabilidade."
 }
